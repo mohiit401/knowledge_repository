@@ -1,0 +1,46 @@
+# Knowledge Repository — Source Configuration
+# Defines which Confluence spaces and OneDrive paths to index.
+
+confluence:
+  base_url: "https://textnow.atlassian.net/wiki"
+  spaces:
+    - key: "AKB"
+      name: "Analytics Knowledge Base"
+      include_paths:
+        - "Experiment Readouts"
+        - "Analyses"
+        - "Metric Definitions"
+        - "Playbooks"
+        - "Model Evaluations"
+      exclude_paths:
+        - "Archive"
+        - "Drafts"
+  auth:
+    method: "api_token"
+    # Set CONFLUENCE_EMAIL and CONFLUENCE_API_TOKEN in .env
+    email_env: "CONFLUENCE_EMAIL"
+    token_env: "CONFLUENCE_API_TOKEN"
+
+onedrive:
+  base_paths:
+    - path: "Analytics/Experiment Readouts"
+      team: "BA"
+    - path: "Analytics/Analyses"
+      team: "BA"
+    - path: "Analytics/Deep Dives"
+      team: "BA"
+    - path: "Data Science/Model Evaluations"
+      team: "DS"
+  file_types:
+    - ".docx"
+    - ".pptx"
+    - ".pdf"
+    - ".xlsx"
+  auth:
+    method: "mcp"
+    # OneDrive access via MCP server configured in Claude Code settings
+
+sync:
+  schedule: "daily"
+  full_reindex_day: "sunday"
+  incremental_check_interval_hours: 6

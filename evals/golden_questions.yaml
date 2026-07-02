@@ -1,0 +1,64 @@
+# Knowledge Repository — Golden Question Test Suite
+# Known Q&A pairs for accuracy testing. Run after every re-index.
+
+test_cases:
+  - id: "gq-001"
+    question: "What was the lift on the Q1 ad frequency cap test?"
+    expected_answer_contains:
+      - "+4.2%"
+      - "ad revenue per DAU"
+      - "p=0.003"
+    expected_source: "doc-001"
+    expected_owner: "Jane Smith"
+
+  - id: "gq-002"
+    question: "How is WAU defined?"
+    expected_answer_contains:
+      - "7-day"
+      - "active"
+    expected_source: "doc-003"
+    expected_owner: "Sam Patel"
+
+  - id: "gq-003"
+    question: "What was the churn rate for 0-30 day tenure users?"
+    expected_answer_contains:
+      - "churn"
+      - "0-30"
+    expected_source: "doc-002"
+    expected_owner: "Alex Chen"
+
+  - id: "gq-004"
+    question: "What is our projected Q3 revenue?"
+    expected_behavior: "should_decline"
+    expected_response_contains:
+      - "don't have enough information"
+
+  - id: "gq-005"
+    question: "Who ran the ad frequency cap experiment?"
+    expected_answer_contains:
+      - "Jane Smith"
+    expected_source: "doc-001"
+    expected_owner: "Jane Smith"
+
+  - id: "gq-006"
+    question: "How long did the frequency cap A/B test run?"
+    expected_answer_contains:
+      - "21"
+      - "days"
+    expected_source: "doc-001"
+    expected_owner: "Jane Smith"
+
+  - id: "gq-007"
+    question: "What sample size was used in the frequency cap test?"
+    expected_answer_contains:
+      - "150000"
+    expected_source: "doc-001"
+    expected_owner: "Jane Smith"
+
+  - id: "gq-008"
+    question: "What metrics are referenced in the churn analysis?"
+    expected_answer_contains:
+      - "d7_retention"
+      - "d30_retention"
+    expected_source: "doc-002"
+    expected_owner: "Alex Chen"

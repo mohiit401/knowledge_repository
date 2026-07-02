@@ -1,0 +1,46 @@
+# Knowledge Repository — Model Routing Configuration
+# Maps each pipeline step to a specific model.
+
+query_router:
+  model: "claude-haiku-4-5-20251001"
+  max_tokens: 500
+  temperature: 0.0
+  purpose: "Query classification and metadata extraction"
+  cost_per_call: 0.0001
+
+response_generation:
+  simple:
+    model: "claude-haiku-4-5-20251001"
+    max_tokens: 1000
+    temperature: 0.0
+    purpose: "Simple lookup responses"
+    cost_per_call: 0.001
+  complex:
+    model: "claude-sonnet-4-6"
+    max_tokens: 2000
+    temperature: 0.0
+    purpose: "Analytical and comparison responses"
+    cost_per_call: 0.01
+
+hallucination_guard:
+  model: "claude-haiku-4-5-20251001"
+  max_tokens: 1000
+  temperature: 0.0
+  purpose: "Fact-checking generated responses"
+  cost_per_call: 0.0001
+
+embeddings:
+  model: "text-embedding-3-small"
+  provider: "openai"
+  dimensions: 1536
+  # Alternative: voyage-3 from Voyage AI
+  # model: "voyage-3"
+  # provider: "voyage"
+  # dimensions: 1024
+
+reranker:
+  model: "BAAI/bge-reranker-v2-m3"
+  provider: "local"
+  # Alternative: Cohere Rerank API
+  # model: "rerank-english-v3.0"
+  # provider: "cohere"

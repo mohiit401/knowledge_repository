@@ -1,0 +1,18 @@
+# Knowledge Repository — Deduplication Registry
+# Tracks known duplicates to avoid re-indexing the same content.
+# Auto-updated by ingestion pipeline.
+
+duplicates:
+  - canonical_id: "doc-001"
+    duplicate_sources:
+      - source: "onedrive"
+        path: "BA-EXPREADOUT-AdRevenueFrequencyCap-2025-03-v1.docx"
+        similarity: 0.97
+        action: "skip"
+        detected_at: "2025-07-01T08:00:00Z"
+
+# Content hashes for fast exact-match lookup
+content_hashes:
+  "sha256:a1b2c3d4...": "doc-001"
+  "sha256:e5f6g7h8...": "doc-002"
+  "sha256:i9j0k1l2...": "doc-003"

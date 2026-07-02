@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knowledge-repo"
+version = "0.1.0"
+description = "RAG-based knowledge repository for analytics Q&A"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.39.0",
+    "pyyaml>=6.0.1",
+    "openai>=1.50.0",
+    "chromadb>=0.5.0",
+    "rank-bm25>=0.2.2",
+    "FlagEmbedding>=1.2.0",
+    "python-docx>=1.1.0",
+    "openpyxl>=3.1.0",
+    "pypdf>=4.0.0",
+    "beautifulsoup4>=4.12.0",
+    "atlassian-python-api>=3.41.0",
+    "requests>=2.31.0",
+    "numpy>=1.26.0",
+    "tqdm>=4.66.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+kr-query = "scripts.run_query:main"
+kr-ingest = "agents.ingestor:main"
+kr-eval = "evals.run_evals:main"

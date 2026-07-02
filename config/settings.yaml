@@ -1,0 +1,55 @@
+# Knowledge Repository — General Settings
+
+chunking:
+  target_tokens: 400
+  min_tokens: 200
+  max_tokens: 600
+  overlap_tokens: 50
+  preserve_tables: true
+  preserve_lists: true
+  add_context_headers: true
+
+retrieval:
+  bm25_top_k: 50
+  vector_top_k: 50
+  rrf_k: 60
+  reranker_top_k: 5
+  confidence_threshold: 0.60
+
+vector_store:
+  provider: "chromadb"
+  persist_directory: "data/vector_store"
+  collection_name: "knowledge_chunks"
+  distance_metric: "cosine"
+
+bm25:
+  index_directory: "data/bm25_index"
+  index_file: "bm25_index.pkl"
+
+dedup:
+  exact_hash: true
+  near_duplicate_threshold: 0.95
+  prefer_source: "confluence"
+
+metadata:
+  index_path: "metadata/metadata_index.yaml"
+  dedup_registry_path: "metadata/dedup_registry.yaml"
+  default_status_filter: "approved"
+
+naming_conventions:
+  teams:
+    - "BA"
+    - "DS"
+    - "Product"
+    - "Eng"
+    - "Marketing"
+  doc_types:
+    - "EXPREADOUT"
+    - "ANALYSIS"
+    - "DEEPDIVE"
+    - "MODELEVAL"
+    - "DASHBOARD"
+    - "METRIC"
+    - "PLAYBOOK"
+  onedrive_pattern: "{TEAM}-{DOCTYPE}-{ProjectOrTopic}-{YYYY}-{MM}-v{N}.{ext}"
+  confluence_pattern: "{DOCTYPE} | {Topic} | {YYYY}-{MM} | {Owner}"
